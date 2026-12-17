@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindMap | Student Discovery Platform</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#" class="logo">Mind<span>Map.</span></a>
+    <span class="nav-tag">Student Discovery Platform</span>
+  </header>
+
+  <main>
+    <!-- SCREEN 1: WELCOME -->
+    <section id="welcome" class="screen welcome-screen">
+      <div class="hero-content">
+        <span class="eyebrow">YOUR JOURNEY STARTS HERE</span>
+        <h1>Discover <span>Yourself.</span></h1>
+        <p class="hero-description">
+          Know your skills. Understand your workload.
+          Discover your personality.
+        </p>
+
+        <div class="feature-grid">
+          <article class="feature-card skill-card">
+            <div class="feature-icon">🎓</div>
+            <h3>Skill Development</h3>
+            <p>Discover your strengths and learning habits.</p>
+          </article>
+
+          <article class="feature-card stress-card">
+            <div class="feature-icon">💜</div>
+            <h3>Stress Reflection</h3>
+            <p>Understand your academic pressure and workload.</p>
+          </article>
+
+          <article class="feature-card personality-card">
+            <div class="feature-icon">🧠</div>
+            <h3>Personality Insight</h3>
+            <p>Explore your thinking and working style.</p>
+          </article>
+        </div>
+
+        <button class="primary-btn" onclick="showScreen('registration')">
+          Start Your Journey <span>→</span>
+        </button>
+        <p class="small-note">15 questions · 3 sections · 1 journey of self-discovery</p>
+      </div>
+      <div class="hero-decoration decoration-one"></div>
+      <div class="hero-decoration decoration-two"></div>
+    </section>
+
+    <!-- SCREEN 2: REGISTRATION -->
+    <section id="registration" class="screen hidden">
+      <div class="form-card">
+        <span class="eyebrow">LET'S GET TO KNOW YOU</span>
+        <h2>Student Details</h2>
+        <p class="muted">Enter your details before starting the assessment.</p>
+
+        <form id="studentForm">
+          <label for="studentName">Full Name</label>
+          <input id="studentName" type="text" placeholder="Enter your name" required>
+
+          <label for="studentEmail">Email Address</label>
+          <input id="studentEmail" type="email" placeholder="Enter your email" required>
+
+          <div class="form-row">
+            <div>
+              <label for="studentAge">Age</label>
+              <input id="studentAge" type="number" min="15" max="100" placeholder="Age" required>
+            </div>
+            <div>
+              <label for="studentYear">Year of Study</label>
+              <select id="studentYear" required>
+                <option value="">Select year</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="studentDepartment">Department</label>
+          <input id="studentDepartment" type="text" placeholder="e.g. Computer Science" required>
+
+          <button type="submit" class="primary-btn full-btn">
+            Continue to Assessment →
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: ASSESSMENT -->
+    <section id="assessment" class="screen hidden">
+      <div class="quiz-container">
+        <div class="quiz-heading">
+          <span class="eyebrow">YOUR SELF-DISCOVERY JOURNEY</span>
+          <h2 id="sectionName">Skill Development</h2>
+          <p id="sectionDescription" class="muted"></p>
+        </div>
+
+        <div class="progress-info">
+          <span id="questionCount">Question 1 of 15</span>
+          <span id="progressPercent">7%</span>
+        </div>
+        <div class="progress-bg">
+          <div id="progressBar" class="progress-fill"></div>
+        </div>
+
+        <div class="question-card">
+          <span id="sectionLabel" class="section-label">🎓 SKILL DEVELOPMENT</span>
+          <form id="answerForm">
+            <h3 id="questionText"></h3>
+            <p class="choose-text">Choose the answer that best describes you.</p>
+            <div id="optionsContainer" class="options-container"></div>
+
+            <p id="selectionMessage" class="selection-message"></p>
+
+            <div class="quiz-buttons">
+              <button type="button" id="backBtn" class="secondary-btn">← Back</button>
+              <button type="submit" id="nextBtn" class="primary-btn">Next →</button>
+            </div>
+          </form>
+        </div>
+        <p class="privacy-note">Your answers are used to generate your self-reflection summary.</p>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: ANALYSIS -->
+    <section id="analysis" class="screen hidden">
+      <div class="analysis-card">
+        <div class="analysis-spinner"></div>
+        <span class="eyebrow">JUST A MOMENT</span>
+        <h2>Understanding You...</h2>
+        <p class="muted">Your answers are being reviewed to prepare your student profile.</p>
+        <div class="analysis-steps">
+          <p>🎓 Analysing your skill development responses</p>
+          <p>💜 Understanding your workload reflections</p>
+          <p>🧠 Exploring your personality traits</p>
+          <p>✨ Preparing your results dashboard</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: RESULTS -->
+    <section id="results" class="screen hidden">
+      <div class="results-header">
+        <span class="eyebrow">YOUR PERSONAL DISCOVERY REPORT</span>
+        <h1>Well done, <span id="resultName">Student</span>!</h1>
+        <p class="muted">Here is what your answers tell us about your learning and working style.</p>
+      </div>
+
+      <div class="result-grid">
+        <article class="result-card profile-result">
+          <span class="result-icon">🌟</span>
+          <p class="result-kicker">YOUR STUDENT PROFILE</p>
+          <h2 id="profileName">The Achiever</h2>
+          <p id="profileDescription"></p>
+          <div class="result-subheading">Growth focus</div>
+          <p id="profileGrowth"></p>
+        </article>
+
+        <article class="result-card stress-result">
+          <span class="result-icon">💜</span>
+          <p class="result-kicker">STRESS & WORKLOAD REFLECTION</p>
+          <h2 id="stressLevel">Moderate reported stress</h2>
+          <div class="stress-meter">
+            <div id="stressBar" class="stress-fill"></div>
+          </div>
+          <p id="stressDescription"></p>
+          <p class="result-small" id="stressScore"></p>
+        </article>
+
+        <article class="result-card skills-result">
+          <span class="result-icon">🚀</span>
+          <p class="result-kicker">SKILL DEVELOPMENT</p>
+          <h2>Your learning strengths</h2>
+          <div id="skillStrengths"></div>
+          <div class="result-subheading">Suggestions to improve</div>
+          <p id="skillSuggestions"></p>
+        </article>
+
+        <article class="result-card personality-result">
+          <span class="result-icon">🧠</span>
+          <p class="result-kicker">PERSONALITY INSIGHT</p>
+          <h2>Your working style</h2>
+          <p id="personalityInsight"></p>
+          <div class="result-subheading">A small growth step</div>
+          <p id="personalitySuggestion"></p>
+        </article>
+      </div>
+
+      <div class="result-footer">
+        <p>This is an educational self-reflection tool, not a clinical or mental-health assessment.</p>
+        <button class="primary-btn" onclick="restartQuiz()">Retake Assessment ↻</button>
+        <button class="secondary-btn" onclick="window.print()">Print My Report</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>MindMap © 2026 · Learn about yourself, grow every day.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
